@@ -10,7 +10,7 @@ const $ = s => document.querySelector(s), app = $('#app');
 // -----------------------------------------------------------------------------
 // 02 | حالة التطبيق والمتغيرات المشتركة / Application state
 // -----------------------------------------------------------------------------
-let lang = 'en', page = 'home', name = '', answers = [], step = 0, consent = false, round = 0, challenge = -1, saved = false;
+let lang = 'en', page = 'home', name = '', answers = [], step = 0, consent = false, challenge = -1, saved = false;
 
 // -----------------------------------------------------------------------------
 // 03 | اختيار النص حسب اللغة / Translation helper
@@ -62,16 +62,6 @@ function insights(a) {
 }
 
 // -----------------------------------------------------------------------------
-// 08 | واجهة محاكي الوقت المسترجع / Time simulator
-// -----------------------------------------------------------------------------
-function simulator(d) { return `<section class="insight"><h2>${t('What if you scroll less?', 'ماذا لو قللت التصفح؟')}</h2><label>${t('Minutes saved per day', 'الدقائق التي توفرها يوميًا')}: <b id="savedMin">0</b></label><input type="range" min="0" max="${Math.min(120, d * 60)}" value="0" step="5" oninput="updateSim(this.value)"><div class="tiles">${tile(t('Hours saved per year', 'ساعات تسترجعها سنويًا'), '<span id="savedHours">0</span>')}${tile(t('Days saved per year', 'أيام تسترجعها سنويًا'), '<span id="savedDays">0</span>')}</div><small>${t('Time calculation only, not a sleep prediction.', 'محاكاة حسابية للوقت وليست تنبؤًا بالنوم.')}</small></section>`; }
-
-// -----------------------------------------------------------------------------
-// 09 | تحديث حسابات المحاكي / Simulator calculations
-// -----------------------------------------------------------------------------
-function updateSim(v) { $('#savedMin').textContent = v; $('#savedHours').textContent = (v * 365 / 60).toFixed(1); $('#savedDays').textContent = (v * 365 / 1440).toFixed(1); }
-
-// -----------------------------------------------------------------------------
 // 10 | حدود الدراسة والرؤية المستقبلية / Limitations and future vision
 // -----------------------------------------------------------------------------
 function vision() { return `<section class="insight"><h2>${t('Research limitations', 'حدود الدراسة')}</h2><p>${t('Our current dataset represents students outside Saudi Arabia and may not generalize to Saudi students. Sleep is influenced by many factors; associations do not establish causation. Visitor responses are self-reported and the predictive model has not yet been trained.', 'تمثل بياناتنا الحالية طلابًا من خارج المملكة وقد لا تعمم نتائجها على الطلاب السعوديين. يتأثر النوم بعوامل متعددة ولا تثبت العلاقة بين المتغيرات وجود علاقة سببية. إجابات الزائر ذاتية ولم يتم تدريب النموذج التنبؤي بعد.')}</p></section><section class="insight center vision"><small>${t('OUR FUTURE VISION', 'رؤيتنا المستقبلية')}</small><img class="sa-flag" src="https://upload.wikimedia.org/wikipedia/commons/0/0d/Flag_of_Saudi_Arabia.svg" alt="${t('Saudi Arabian flag', 'علم المملكة العربية السعودية')}"><h2>${t('Our ambition reaches the sky', '«طموحنا عنان السماء»')}</h2><small>${t('Crown Prince Mohammed bin Salman', 'سمو ولي العهد الأمير محمد بن سلمان')}</small><h3>${t('From global data to local impact', 'من البيانات العالمية إلى الأثر المحلي')}</h3><p>${t('In the near future, we aspire to collect data from Saudi students and develop and evaluate a predictive model reflecting their digital habits and lifestyles, supporting student well-being in Saudi Arabia.', 'نسعى في المستقبل القريب بإذن الله إلى تطبيق الدراسة على الطلاب السعوديين وجمع بيانات محلية وتطوير وتقييم نموذج يعكس عاداتهم الرقمية ونمط حياتهم ويساهم في تحسين جودة حياتهم.')}</p></section>`; }
@@ -80,11 +70,6 @@ function vision() { return `<section class="insight"><h2>${t('Research limitatio
 // 11 | خيارات تحدي الليلة / Challenge options
 // -----------------------------------------------------------------------------
 const challenges = [['Put your phone away 30 minutes before bed', 'اترك جوالك قبل النوم بنصف ساعة'], ['Turn on Do Not Disturb', 'فعّل عدم الإزعاج'], ['Set a social media time limit', 'حدد وقتًا للتواصل الاجتماعي'], ['Keep your phone away from bed', 'أبعد جوالك عن السرير'], ['Read instead of scrolling', 'اقرأ بدل التصفح'], ['Set a consistent bedtime', 'حدد وقتًا ثابتًا للنوم']];
-
-// -----------------------------------------------------------------------------
-// 12 | إشعارات اللعبة / Game notifications
-// -----------------------------------------------------------------------------
-const notices = [['Your friend sent a funny video', 'صديقك أرسل مقطعًا مضحكًا'], ['Someone liked your post', 'أحدهم أعجب بمنشورك'], ['A new trending video appeared', 'ظهر مقطع ترند جديد'], ['You received a new message', 'وصلتك رسالة جديدة'], ['Your favorite creator posted', 'صانع محتواك المفضل نشر مقطعًا'], ['Your group chat is active', 'المجموعة فيها رسائل جديدة']];
 
 // -----------------------------------------------------------------------------
 // 13 | اختيار إجابات السؤال حسب اللغة / Answer options
@@ -107,14 +92,9 @@ function primary(txt, action) { return `<button class="primary" onclick="${actio
 function tile(a, b) { return `<div class="tile"><small>${a}</small><strong>${b}</strong></div>`; }
 
 // -----------------------------------------------------------------------------
-// 17 | حساب الساعة الافتراضية / Game clock
-// -----------------------------------------------------------------------------
-function clock() { let m = 23 * 60 + round * 15; return `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; }
-
-// -----------------------------------------------------------------------------
 // 18 | إعادة ضبط التجربة / Reset
 // -----------------------------------------------------------------------------
-function reset() { name = ''; answers = []; step = 0; round = 0; challenge = -1; consent = false; saved = false; go('home'); }
+function reset() { ranking = null; name = ''; answers = []; step = 0; challenge = -1; consent = false; saved = false; go('home'); }
 
 // -----------------------------------------------------------------------------
 // 19 | التحقق من الاسم وبدء التجربة / Start
@@ -174,67 +154,119 @@ function prev() {
 }
 
 // -----------------------------------------------------------------------------
-// 23 | زيادة وقت التصفح في اللعبة / Game progress
-// -----------------------------------------------------------------------------
-function scrollMore() {
-    round++;
-    if (round >= 6)
-        go('gameEnd');
-    else
-        render();
-}
-
-// -----------------------------------------------------------------------------
 // 24 | قراءة المشاركات المحلية / Local records
 // -----------------------------------------------------------------------------
-function records() {
+// الاتصال بقاعدة البيانات عبر REST API — المفتاح العام فقط
+const API = 'https://zwevkdhfkgnsbkxjqshk.supabase.co/rest/v1/rpc/';
+const KEY = 'sb_publishable_XLIvn6JM1i901i19Ttw3FA_flrLLV5p';
+let ranking = null, busy = false;
+async function rpc(fn, data = {}) {
+    const res = await fetch(API + fn, {method:'POST', headers:{apikey:KEY,'Content-Type':'application/json'}, body:JSON.stringify(data)});
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return res.json();
+}
+// تحويل اختيارات الاختبار إلى قيم ثابتة مطابقة لدوال SQL
+function payload() {
+    const a = answers, freq = ['never','rarely','sometimes','often','always'];
+    return {p_age_group:[null,'13-17','18-60','61-64','65+'][a[8]], p_social_media_hours:a[0], p_platforms:a[1].map(i=>questions[1][3][i]), p_bedtime_usage:a[2]===0?'never':'often', p_phone_in_bed:freq[a[3]], p_sleep_hours:a[4], p_sleep_delay:freq[a[5]], p_sleep_quality:['very_poor','poor','fair','good','excellent'][a[6]], p_morning_energy:['low','low','medium','high','high'][a[7]], p_consent:true, p_display_name:null};
+}
+// نقاط تحفيزية محلية مطابقة لقواعد الخادم، وليست مقياساً طبياً
+function score() {
+    const a=answers, h=a[4], age=a[8];
+    return ((age===1&&h>=8&&h<=10)||(age===2&&h>=7)||(age===3&&h>=7&&h<=9)||(age===4&&h>=7&&h<=8)?30:0)+(a[2]===0?25:0)+(a[5]===0?20:a[5]===2?10:0)+(a[7]>=3?15:a[7]===2?7:0)+(a[0]<=2?10:a[0]<=4?5:0);
+}
+function award(v=score()) {
+    return v>=90?t('Digital Balance Legend','أسطورة التوازن الرقمي'):v>=75?t('Balance Champion','بطل التوازن'):v>=60?t('Rising Star','النجم الصاعد'):v>=40?t('Change Maker','صانع التغيير'):t('New Beginning','بداية جديدة');
+}
+// عرض الأوسمة بناءً على الإجابات الفعلية
+function badges() {
+    const a=answers, h=a[4], age=a[8], out=[];
+    if ((age===1&&h>=8&&h<=10)||(age===2&&h>=7)||(age===3&&h>=7&&h<=9)||(age===4&&h>=7&&h<=8)) out.push(t('🌙 Sleep Champion','🌙 بطل النوم'));
+    if(a[0]<=2) out.push(t('⏳ Time Master','⏳ سيد الوقت'));
+    if(a[2]===0) out.push(t('🛡️ Night Guardian','🛡️ حارس الليل'));
+    if(a[7]>=3) out.push(t('☀️ Morning Star','☀️ نجم الصباح'));
+    return out.length?out:[t('🌱 Change Maker','🌱 صانع التغيير')];
+}
+// مشاركة اختيارية للبالغين فقط، دون الاسم
+async function shareResponse() {
+    if(busy||saved||answers[8]<2) return;
+    busy=true; render();
+    try { ranking=await rpc('submit_response',payload()); saved=true; }
+    catch(e){ alert(t('Could not confirm submission. Check your connection before trying again.','تعذر تأكيد المشاركة. تحققي من الاتصال قبل إعادة المحاولة.')); }
+    finally {busy=false; if(page==='results')render();}
+}
+function awardPanel() {
+    const v=ranking?.score??score();
+    return `<section class="award-panel center"><div class="award-stars">✦ ✧ ✦ ✧ ✦</div><div class="award-trophy">🏆</div><h2>${award(v)}</h2><div class="number">${v}/100</div><p>${t('Motivational points, not a medical score.','نقاط تحفيزية وليست مقياساً طبياً.')}</p><div class="tiles">${badges().map(b=>tile(b,'✦')).join('')}</div>${ranking?`<h2>${t('Your rank at submission','مركزك وقت المشاركة')}: ${ranking.rank} / ${ranking.total_participants}</h2>`:answers[8]<2?`<p>${t('Under 18: personal results only.','لمن هم دون 18 سنة: نتيجة شخصية فقط.')}</p>`:`<p>${t('Optional: share answers without your name for exhibition statistics and ranking. Data is hosted in Singapore.','اختياري: شارك إجاباتك دون اسمك لإحصائيات المعرض والمراكز. تستضاف البيانات في سنغافورة.')}</p><button ${busy?'disabled':''} onclick="shareResponse()">${busy?t('Sending…','جارٍ الإرسال…'):t('I agree — join ranking','أوافق — شارك في المراكز')}</button>`}</section>`;
+}
+// تحميل الإحصائيات العامة والمراكز دون كشف الإجابات الفردية
+async function loadLive() {
+    const target=$('#live-data'); if(!target)return;
     try {
-        return JSON.parse(localStorage.getItem('scrollResponses') || '[]');
-    }
-    catch {
-        return [];
-    }
+        const [rows,stats]=await Promise.all([rpc('get_leaderboard'),rpc('get_statistics')]);
+        if(target!==$('#live-data'))return;
+        target.innerHTML=(stats?`<div class="tiles">${tile(t('Participants','المشاركون'),stats.total_participants)}${tile(t('Average sleep','متوسط النوم'),stats.average_sleep_hours)}${tile(t('Average scrolling','متوسط التصفح'),stats.average_social_media_hours)}</div>`:`<p>${t('Statistics appear after five participants.','تظهر الإحصائيات بعد خمس مشاركات.')}</p>`)+`<h2>${t('Top participants','المتصدرون')}</h2>`+(rows.length?rows.map(r=>`<div class="tile"><strong>#${Number(r.rank)} · ${esc(r.display_name)} · ${Number(r.score)}/100</strong><small>${award(Number(r.score))}</small></div>`).join(''):`<p>${t('No participants yet.','لا توجد مشاركات بعد.')}</p>`);
+    } catch(e){target.textContent=t('Unable to load live data.','تعذر تحميل البيانات.');}
 }
-
-// -----------------------------------------------------------------------------
-// 25 | حفظ المشاركة عند الموافقة / Consent-based storage
-// -----------------------------------------------------------------------------
-function finish() {
-    if (consent && !saved && answers.length === questions.length) {
-        try {
-            localStorage.setItem('scrollResponses', JSON.stringify([...records(), { answers, round, challenge }]));
-            saved = true;
-        }
-        catch {
-            alert(t('Storage unavailable; response not saved.', 'التخزين غير متاح؛ لم تحفظ الإجابة.'));
-        }
-    }
-    go('thanks');
-}
+function finish(){go('thanks');}
 
 // -----------------------------------------------------------------------------
 // 26 | إنشاء وتحميل بطاقة التحدي / Download card
 // -----------------------------------------------------------------------------
-function downloadCard() { let c = document.createElement('canvas'); c.width = 900; c.height = 1100; let x = c.getContext('2d'); x.fillStyle = '#1d2038'; x.fillRect(0, 0, 900, 1100); x.fillStyle = '#e8d5a3'; x.beginPath(); x.arc(450, 200, 90, 0, Math.PI * 2); x.fill(); x.fillStyle = '#1d2038'; x.beginPath(); x.arc(490, 165, 82, 0, Math.PI * 2); x.fill(); x.textAlign = 'center'; x.fillStyle = '#f5f1e8'; x.font = 'bold 48px Arial'; x.fillText(t('Tonight’s challenge', 'تحدي الليلة'), 450, 390, 800); x.fillStyle = '#c8b6ed'; x.font = '42px Arial'; x.fillText(name, 450, 480, 800); x.fillStyle = '#f5f1e8'; x.font = '32px Arial'; x.fillText(t(...challenges[challenge]), 450, 620, 800); x.font = '28px Arial'; x.fillText(new Date().toLocaleDateString(), 450, 760); x.fillText('One More Scroll? • BIS 404', 450, 970); let a = document.createElement('a'); a.href = c.toDataURL(); a.download = 'tonight-challenge.png'; a.click(); }
+function downloadCard() { let c = document.createElement('canvas'); c.width = 900; c.height = 1100; let x = c.getContext('2d'); x.fillStyle = '#1d2038'; x.fillRect(0, 0, 900, 1100); x.fillStyle = '#e8d5a3'; x.beginPath(); x.arc(450, 200, 90, 0, Math.PI * 2); x.fill(); x.fillStyle = '#1d2038'; x.beginPath(); x.arc(490, 165, 82, 0, Math.PI * 2); x.fill(); x.textAlign = 'center'; x.fillStyle = '#f5f1e8'; x.font = 'bold 48px Arial'; x.fillText(t('Tonight’s challenge', 'تحدي الليلة'), 450, 390, 800); x.fillStyle = '#c8b6ed'; x.font = '42px Arial'; x.fillText(name, 450, 480, 800); x.fillStyle = '#f5f1e8'; x.font = '32px Arial'; x.fillText(t(...challenges[challenge]), 450, 620, 800); x.font = '28px Arial'; x.fillText(award(), 450, 720, 800); x.font='22px Arial'; x.fillText(badges().join(' · '),450,790,800); x.fillText('One More Scroll? • BIS 404', 450, 970); let a = document.createElement('a'); a.href = c.toDataURL(); a.download = 'tonight-challenge.png'; a.click(); }
 
 // -----------------------------------------------------------------------------
 // 27 | تصدير المشاركات / CSV export
 // -----------------------------------------------------------------------------
-function exportCSV() { let rows = records(); let csv = ['daily_hours,platforms,bedtime_usage,phone_in_bed,sleep_hours,delay_frequency,sleep_quality,morning_energy,age_group,simulated_delay_minutes,challenge', ...rows.map(r => Array.from({ length: 9 }, (_, i) => r.answers[i] ?? "").map(a => Array.isArray(a) ? a.join('|') : a).join(',') + ',' + r.round * 15 + ',' + r.challenge)].join('\n'); let a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'anonymous-responses.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); }
-
-// -----------------------------------------------------------------------------
-// 28 | حذف المشاركات المحلية / Clear records
-// -----------------------------------------------------------------------------
-function clearData() {
-    if (confirm(t('Delete all local responses?', 'حذف كل المشاركات المحلية؟'))) {
-        localStorage.removeItem('scrollResponses');
-        render();
-    }
-}
-
 // -----------------------------------------------------------------------------
 // 29 | عرض واجهات الموقع حسب المرحلة / Screen rendering
 // -----------------------------------------------------------------------------
+// --------------------------------------------------
+// فريق البحث: أسماء ثنائية اللغة وبطاقات نجوم تفاعلية
+// Research team: bilingual interactive constellation
+// --------------------------------------------------
+function researchTeam() {
+    const members = [
+        ['Afyaa Saad Alqahtani', 'أفياء سعد القحطاني'],
+        ['Ghala Saad Alqahtani', 'غلا سعد القحطاني'],
+        ['Sarah Alquraisha', 'سارة ال قريشة'],
+        ['Wafa Alsubaie', 'وفـاء السبيعي'],
+        ['Maha Khalid Alzahrani', 'مها خالد الزهراني'],
+        ['Layan Ahmed Alageel', 'ليان أحمد العقيل']
+    ];
+    return `
+        <section class="team-universe center">
+            <div class="team-eyebrow">✦ ${t('SIX MINDS · ONE VISION', 'ست عقول · رؤية واحدة')} ✦</div>
+            <h2>${t('Meet the minds behind the research', 'العقول خلف البحث')}</h2>
+            <p>${t('Tap a star to meet a researcher', 'اضغطي على نجمة للتعرف على إحدى الباحثات')}</p>
+            <div class="team-grid">
+                ${members.map((member, i) => `
+                    <button type="button" class="team-star" style="--delay:${i * 90}ms" onclick="selectResearcher(this)" aria-pressed="false">
+                        <span class="team-orbit" aria-hidden="true">✦</span>
+                        <span class="team-name">${t(...member)}</span>
+                        <span class="team-role">${t('Research team member', 'عضوة فريق البحث')}</span>
+                    </button>
+                `).join('')}
+            </div>
+            <p class="team-selected" aria-live="polite"></p>
+            <section class="supervisor-card">
+                <div class="supervisor-moon" aria-hidden="true">☾</div>
+                <div class="team-eyebrow">${t('Academic supervision', 'الإشراف الأكاديمي')}</div>
+                <h3>${t('Dr. Jumana Al-Shahri', 'د. جمانة الشهري')}</h3>
+                <p>${t('Predictive Analytics — BIS 404', 'تحليل التنبؤ — BIS 404')}</p>
+                <p>${t('Information Systems & Business Analytics', 'نظم المعلومات وتحليل الأعمال')}</p>
+                <p>${t('Imam Abdulrahman Bin Faisal University', 'جامعة الإمام عبدالرحمن بن فيصل')}</p>
+            </section>
+        </section>`;
+}
+
+// اختيار نجمة وإظهار اسم الباحثة المختارة
+function selectResearcher(button) {
+    const team = button.closest('.team-universe');
+    team.querySelectorAll('.team-star').forEach(star => star.setAttribute('aria-pressed', String(star === button)));
+    team.querySelector('.team-selected').textContent = '✦ ' + button.querySelector('.team-name').textContent.trim() + ' ✦';
+}
+
 function render() {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
@@ -249,7 +281,7 @@ function render() {
             break;
         // الترحيب والموافقة
         case 'intro':
-            h = `<div class="center"><div class="moon">☾</div><h1>${t('Welcome', 'أهلًا')} ${n}!</h1><p>${t('Ever planned to scroll for five minutes, only to realize an hour has passed? Let’s explore your digital habits.', 'قد قلت بس خمس دقايق وفجأة مرت ساعة؟ خلّنا نكتشف عاداتك الرقمية.')}</p></div><label><input type="checkbox" ${consent ? 'checked' : ''} onchange="consent=this.checked"> ${t('I agree to share anonymous answers for exhibition statistics (optional).', 'أوافق على مشاركة إجاباتي دون اسمي لإحصائيات المعرض (اختياري).')}</label><small>${t('Your name is temporary and never saved in the dataset.', 'اسمك للتخصيص فقط ولا يحفظ في البيانات.')}</small>${primary(t('Let’s find out', 'خلّنا نكتشف'), "go('quiz')")}`;
+            h = `<div class="center"><div class="moon">☾</div><h1>${t('Welcome', 'أهلًا')} ${n}!</h1><p>${t('Ever planned to scroll for five minutes, only to realize an hour has passed? Let’s explore your digital habits.', 'قد قلت بس خمس دقايق وفجأة مرت ساعة؟ خلّنا نكتشف عاداتك الرقمية.')}</p></div>${primary(t('Let’s find out', 'خلّنا نكتشف'), "go('quiz')")}`;
             break;
         // عرض الأسئلة وخيارات الإجابة
         case 'quiz': {
@@ -267,20 +299,12 @@ function render() {
         case 'loading':
             h = `<div class="center"><div class="moon">☾</div><h2>${t('Preparing your summary', 'نجهز ملخصك')} ${n}…</h2></div>`;
             break;
-        // النتائج والنصائح والمحاكي والرؤية
+        // النتائج والنصائح والرؤية
         case 'results': {
             let a = answers, d = a[0], s = a[4];
-            h = `<small>${t('YOUR DIGITAL RECAP', 'ملخص عاداتك')}</small><h1>${n}، ${t('your habits in numbers', 'عاداتك بالأرقام')}</h1><div class="tiles">${tile(t('Social media / day', 'التصفح يوميًا'), d + ' h')}${tile(t('Sleep / night', 'النوم ليلًا'), s + ' h')}${tile(t('Weekly scrolling', 'التصفح أسبوعيًا'), d * 7 + ' h')}${tile(t('Monthly scrolling', 'التصفح شهريًا'), d * 30 + ' h')}</div><div class="center"><div class="number">${(d * 365 / 24).toFixed(1)}</div><h2>${t('Full days per year on social media', 'يومًا كاملًا من السنة على التواصل الاجتماعي')}</h2><small>${t('Estimate assuming consistent daily usage.', 'تقدير بافتراض ثبات الاستخدام اليومي.')}</small></div><p>${t('Daily social media', 'التصفح اليومي')}</p><div class="bar"><i style="width:${d / 24 * 100}%"></i></div><p>${t('Nightly sleep', 'النوم ليلًا')}</p><div class="bar"><i style="width:${s / 24 * 100}%"></i></div><div class="tiles">${[1, 2, 3, 5, 6, 7].map(i => tile(questions[i][lang === 'ar' ? 1 : 0], Array.isArray(a[i]) ? a[i].map(j => opts(questions[i])[j]).join(' · ') : opts(questions[i])[a[i]])).join('')}</div><div class="muted"><small>🔒 ${t('COMING IN PHASE 3', 'قريبًا في المرحلة الثالثة')}</small><h2>${t('Sleep quality prediction', 'التنبؤ بجودة النوم')}</h2><p>${t('Our machine learning model is under development. No prediction is available yet. Your answers above are self-reported.', 'نموذج تعلم الآلة قيد التطوير. لا يوجد تنبؤ حاليًا، والنتائج أعلاه مبنية على إجاباتك.')}</p></div>${insights(a)}${simulator(d)}${vision()}${primary(t('Play One More Scroll', 'العب بس خمس دقايق'), "round=0;go('game')")}`;
+            h = `<small>${t('YOUR DIGITAL RECAP', 'ملخص عاداتك')}</small><h1>${n}، ${t('your habits in numbers', 'عاداتك بالأرقام')}</h1><div class="tiles">${tile(t('Social media / day', 'التصفح يوميًا'), d + ' h')}${tile(t('Sleep / night', 'النوم ليلًا'), s + ' h')}${tile(t('Weekly scrolling', 'التصفح أسبوعيًا'), d * 7 + ' h')}${tile(t('Monthly scrolling', 'التصفح شهريًا'), d * 30 + ' h')}</div><div class="center"><div class="number">${(d * 365 / 24).toFixed(1)}</div><h2>${t('Full days per year on social media', 'يومًا كاملًا من السنة على التواصل الاجتماعي')}</h2><small>${t('Estimate assuming consistent daily usage.', 'تقدير بافتراض ثبات الاستخدام اليومي.')}</small></div><p>${t('Daily social media', 'التصفح اليومي')}</p><div class="bar"><i style="width:${d / 24 * 100}%"></i></div><p>${t('Nightly sleep', 'النوم ليلًا')}</p><div class="bar"><i style="width:${s / 24 * 100}%"></i></div><div class="tiles">${[1, 2, 3, 5, 6, 7].map(i => tile(questions[i][lang === 'ar' ? 1 : 0], Array.isArray(a[i]) ? a[i].map(j => opts(questions[i])[j]).join(' · ') : opts(questions[i])[a[i]])).join('')}</div><div class="muted"><small>🔒 ${t('COMING IN PHASE 3', 'قريبًا في المرحلة الثالثة')}</small><h2>${t('Sleep quality prediction', 'التنبؤ بجودة النوم')}</h2><p>${t('Our machine learning model is under development. No prediction is available yet. Your answers above are self-reported.', 'نموذج تعلم الآلة قيد التطوير. لا يوجد تنبؤ حاليًا، والنتائج أعلاه مبنية على إجاباتك.')}</p></div>${awardPanel()}${insights(a)}${primary(t('Choose tonight’s challenge', 'اختر تحدي الليلة'), "go('challenge')")}`;
             break;
         }
-        // لعبة التصفح
-        case 'game':
-            h = `<small>${t('EDUCATIONAL SIMULATION', 'محاكاة تعليمية')}</small><h2>${t('One More Scroll Challenge', 'تحدي بس خمس دقايق')}</h2><p>${n}، ${t('you planned to sleep at 11 PM. Another notification arrives…', 'كنت ناوي تنام الساعة 11، لكن وصلك إشعار جديد…')}</p><div class="phone"><small>● ● ●　 ▰</small><div class="number">${clock()}</div><div class="notification">🔔 ${t(...notices[round])}</div></div><p class="center">${t('Simulated delay', 'التأخير في المحاكاة')}: ${round * 15} min</p><div class="choices"><button onclick="scrollMore()">${t('Keep scrolling', 'بكمل تصفح')}</button><button onclick="go('gameEnd')">${t('Time to sleep', 'خلاص بنام')}</button></div>`;
-            break;
-        // نتيجة اللعبة
-        case 'gameEnd':
-            h = `<div class="center"><div class="moon">☾</div><h1>${round * 15} ${t('minutes', 'دقيقة')}</h1><p>${t('Planned bedtime', 'وقت النوم المخطط')}: 23:00 → ${clock()}</p><p>${round ? t('Small decisions can add up to lost sleep opportunities.', 'قرارات صغيرة ممكن تتحول إلى وقت كبير من نومك.') : t('You chose to stop scrolling immediately!', 'اخترت توقف التصفح من البداية!')}</p><small>${t('Simulation only, not a prediction.', 'محاكاة فقط وليست تنبؤًا.')}</small></div><button onclick="round=0;go('game')">${t('Replay', 'إعادة اللعبة')}</button>${primary(t('Choose tonight’s challenge', 'اختر تحدي الليلة'), "go('challenge')")}`;
-            break;
         // اختيار تحدي الليلة
         case 'challenge':
             h = `<h1>${t('One small change tonight', 'تغيير بسيط الليلة')}</h1><div class="choices">${challenges.map((c, i) => `<button class="${challenge === i ? 'selected' : ''}" onclick="challenge=${i};render()">${t(...c)}</button>`).join('')}</div>${challenge >= 0 ? `<div class="muted center"><div class="moon">☾</div><h2>${n}</h2><p>${t(...challenges[challenge])}</p><small>${t('I choose better rest over one more scroll.', 'أختار راحتي بدل خمس دقايق إضافية.')}</small></div><button onclick="downloadCard()">${t('Download my card ↓', 'احفظ بطاقتي ↓')}</button>${primary(t('Finish experience', 'إنهاء التجربة'), 'finish()')}` : ''}`;
@@ -289,18 +313,18 @@ function render() {
         case 'thanks':
             h = `<div class="center"><div class="moon">☾</div><h1>${t('Thank you', 'شكرًا')} ${n}!</h1><p>${t('Your habits tell a story. Make it a good one.', 'عاداتك تكتب قصتك، خلّها قصة تستحق.')}</p></div>${primary(t('Next visitor', 'الزائر التالي'), 'reset()')}`;
             break;
-        // عن البحث ومراحله وأعضاء الفريق
+        // عن البحث وحدود الدراسة والرؤية وأعضاء الفريق
         case 'about':
-            h = `<h1>${t('About our research', 'عن بحثنا')}</h1><h2>${t('Predicting Sleep Quality Based on Social Media Usage', 'التنبؤ بجودة النوم بناءً على استخدام وسائل التواصل الاجتماعي')}</h2><p>${t('As university students, we chose a topic that reflects our generation and everyday digital habits. We aim to understand the relationship between social media use and sleep quality.', 'كوننا طالبات جامعيات اخترنا موضوعًا يلهمنا ويمثل جيلنا وعاداتنا الرقمية اليومية. نسعى لفهم العلاقة بين استخدام التواصل الاجتماعي وجودة النوم.')}</p><h2>${t('Our research journey', 'رحلتنا البحثية')}</h2>${[[1, 'Topic selection & data collection', 'اختيار الموضوع وجمع البيانات', 'Completed', 'مكتملة'], [2, 'Data preprocessing & cleaning', 'تهيئة البيانات وتنظيفها', 'Current phase', 'المرحلة الحالية'], [3, 'Model training & evaluation', 'تدريب النموذج وتقييمه', 'Coming next', 'المرحلة القادمة']].map(x => `<details class="insight"><summary>Phase ${x[0]} — ${t(x[1], x[2])}</summary><p>${t(x[3], x[4])}</p></details>`).join('')}<section class="insight center"><h2>${t('Meet the researchers', 'فريق البحث')}</h2><div class="tiles" dir="ltr"><div class="insight" style="margin:0;padding:14px;overflow-wrap:anywhere">Afyaa Saad Alqahtani</div><div class="insight" style="margin:0;padding:14px;overflow-wrap:anywhere">Ghala Saad Alqahtani</div><div class="insight" style="margin:0;padding:14px;overflow-wrap:anywhere">Sarah Alquraisha</div><div class="insight" style="margin:0;padding:14px;overflow-wrap:anywhere">Wafa Alsubaie</div><div class="insight" style="margin:0;padding:14px;overflow-wrap:anywhere">Maha Khalid Alzahrani</div><div class="insight" style="margin:0;padding:14px;overflow-wrap:anywhere">Layan Ahmed Alageel</div></div></section><section class="insight center"><h2>${t('Academic supervision', 'الإشراف الأكاديمي')}</h2><h3>${t('Dr. Jumana Al-Shahri', 'د. جمانة الشهري')}</h3><p>${t('Predictive Analytics — BIS 404', 'تحليل التنبؤ — BIS 404')}</p><p>${t('Information Systems & Business Analytics', 'نظم المعلومات وتحليل الأعمال')}</p><p>${t('Imam Abdulrahman Bin Faisal University', 'جامعة الإمام عبدالرحمن بن فيصل')}</p></section>${primary(t('Back to experience', 'العودة للتجربة'), "go('home')")}`;
+            h = `<h1>${t('About our research', 'عن بحثنا')}</h1><h2>${t('Predicting Sleep Quality Based on Social Media Usage', 'التنبؤ بجودة النوم بناءً على استخدام وسائل التواصل الاجتماعي')}</h2><p>${t('As university students, we chose a topic that reflects our generation and everyday digital habits. We aim to understand the relationship between social media use and sleep quality.', 'كوننا طالبات جامعيات اخترنا موضوعًا يلهمنا ويمثل جيلنا وعاداتنا الرقمية اليومية. نسعى لفهم العلاقة بين استخدام التواصل الاجتماعي وجودة النوم.')}</p>${vision()}${researchTeam()}${primary(t('Back to experience', 'العودة للتجربة'), "go('home')")}`;
             break;
         // الإحصائيات المحلية
         case 'live': {
-            let r = records(), avg = i => r.length ? (r.reduce((a, b) => a + b.answers[i], 0) / r.length).toFixed(1) : '—';
-            h = `<h1>${t('Live insights', 'عاداتنا الرقمية بالأرقام')}</h1><p>${t('Anonymous responses on this browser only. Not validated research findings.', 'مشاركات مجهولة من هذا المتصفح فقط وليست نتائج بحثية معتمدة.')}</p><div class="tiles">${tile(t('Participants', 'المشاركون'), r.length)}${tile(t('Average social media hours', 'متوسط ساعات التواصل'), avg(0))}${tile(t('Average sleep hours', 'متوسط ساعات النوم'), avg(4))}${tile(t('Average simulated delay (min)', 'متوسط التأخير بالمحاكاة (دقيقة)'), r.length ? (r.reduce((a, b) => a + b.round * 15, 0) / r.length).toFixed(1) : '—')}</div><h2>${t('Self-reported sleep quality', 'جودة النوم حسب التقييم الذاتي')}</h2>${opts(questions[6]).map((o, i) => { let count = r.filter(x => x.answers[6] === i).length; return `<small>${o} · ${count}</small><div class="bar"><i style="width:${r.length ? count / r.length * 100 : 0}%"></i></div>`; }).join('')}<div class="choices"><button onclick="render()">${t('Refresh', 'تحديث')}</button><button onclick="exportCSV()">CSV ↓</button><button onclick="clearData()">${t('Reset data', 'حذف البيانات')}</button></div>${primary(t('Home', 'الرئيسية'), "go('home')")}`;
+            h = `<h1>${t('Live insights','عاداتنا الرقمية بالأرقام')}</h1><p>${t('Exhibition responses, not validated research findings.','مشاركات المعرض وليست نتائج بحثية معتمدة.')}</p><div id="live-data" aria-live="polite">${t('Loading…','جارٍ التحميل…')}</div><button onclick="loadLive()">${t('Refresh','تحديث')}</button>${primary(t('Home','الرئيسية'),"go('home')")}`;
             break;
         }
     }
     app.innerHTML = `<section class="panel">${h}</section>`;
+    if(page==='live')loadLive();
 }
 
 // -----------------------------------------------------------------------------
@@ -343,3 +367,7 @@ for (let i = 0; i < 65; i++) {
 // 35 | تشغيل الواجهة عند فتح الموقع
 // -----------------------------------------------------------------------------
 render();
+
+
+// تحديث لوحة المتصدرين كل 15 ثانية أثناء فتحها
+setInterval(()=>{if(page==='live')loadLive();},15000);
