@@ -10,7 +10,7 @@ const $ = s => document.querySelector(s), app = $('#app');
 // -----------------------------------------------------------------------------
 // 02 | حالة التطبيق والمتغيرات المشتركة / Application state
 // -----------------------------------------------------------------------------
-let lang = 'en', page = 'home', name = '', answers = [], step = 0, consent = false, challenge = -1, saved = false;
+let lang = 'en', page = 'home', name = '', answers = [], step = 0, consent = false, saved = false;
 
 // -----------------------------------------------------------------------------
 // 03 | اختيار النص حسب اللغة / Translation helper
@@ -66,10 +66,6 @@ function insights(a) {
 // -----------------------------------------------------------------------------
 function vision() { return `<section class="insight"><h2>${t('Research limitations', 'حدود الدراسة')}</h2><p>${t('Our current dataset represents students outside Saudi Arabia and may not generalize to Saudi students. Sleep is influenced by many factors; associations do not establish causation. Visitor responses are self-reported and the predictive model has not yet been trained.', 'تمثل بياناتنا الحالية طلابًا من خارج المملكة وقد لا تعمم نتائجها على الطلاب السعوديين. يتأثر النوم بعوامل متعددة ولا تثبت العلاقة بين المتغيرات وجود علاقة سببية. إجابات الزائر ذاتية ولم يتم تدريب النموذج التنبؤي بعد.')}</p></section><section class="insight center vision"><small>${t('OUR FUTURE VISION', 'رؤيتنا المستقبلية')}</small><img class="sa-flag" src="https://upload.wikimedia.org/wikipedia/commons/0/0d/Flag_of_Saudi_Arabia.svg" alt="${t('Saudi Arabian flag', 'علم المملكة العربية السعودية')}"><h2>${t('Our ambition reaches the sky', '«طموحنا عنان السماء»')}</h2><small>${t('Crown Prince Mohammed bin Salman', 'سمو ولي العهد الأمير محمد بن سلمان')}</small><h3>${t('From global data to local impact', 'من البيانات العالمية إلى الأثر المحلي')}</h3><p>${t('In the near future, we aspire to collect data from Saudi students and develop and evaluate a predictive model reflecting their digital habits and lifestyles, supporting student well-being in Saudi Arabia.', 'نسعى في المستقبل القريب بإذن الله إلى تطبيق الدراسة على الطلاب السعوديين وجمع بيانات محلية وتطوير وتقييم نموذج يعكس عاداتهم الرقمية ونمط حياتهم ويساهم في تحسين جودة حياتهم.')}</p></section>`; }
 
-// -----------------------------------------------------------------------------
-// 11 | خيارات تحدي الليلة / Challenge options
-// -----------------------------------------------------------------------------
-const challenges = [['Put your phone away 30 minutes before bed', 'اترك جوالك قبل النوم بنصف ساعة'], ['Turn on Do Not Disturb', 'فعّل عدم الإزعاج'], ['Set a social media time limit', 'حدد وقتًا للتواصل الاجتماعي'], ['Keep your phone away from bed', 'أبعد جوالك عن السرير'], ['Read instead of scrolling', 'اقرأ بدل التصفح'], ['Set a consistent bedtime', 'حدد وقتًا ثابتًا للنوم']];
 
 // -----------------------------------------------------------------------------
 // 13 | اختيار إجابات السؤال حسب اللغة / Answer options
@@ -94,7 +90,7 @@ function tile(a, b) { return `<div class="tile"><small>${a}</small><strong>${b}<
 // -----------------------------------------------------------------------------
 // 18 | إعادة ضبط التجربة / Reset
 // -----------------------------------------------------------------------------
-function reset() { ranking = null; name = ''; answers = []; step = 0; challenge = -1; consent = false; saved = false; go('home'); }
+function reset() { ranking = null; name = ''; answers = []; step = 0; consent = false; saved = false; go('home'); }
 
 // -----------------------------------------------------------------------------
 // 19 | التحقق من الاسم وبدء التجربة / Start
@@ -197,7 +193,7 @@ async function shareResponse() {
 }
 function awardPanel() {
     const v=ranking?.score??score();
-    return `<section class="award-panel center"><div class="award-stars">✦ ✧ ✦ ✧ ✦</div><div class="award-trophy">🏆</div><h2>${award(v)}</h2><div class="number">${v}/100</div><p>${t('Motivational points, not a medical score.','نقاط تحفيزية وليست مقياساً طبياً.')}</p><div class="tiles">${badges().map(b=>tile(b,'✦')).join('')}</div>${ranking?`<h2>${t('Your rank at submission','مركزك وقت المشاركة')}: ${ranking.rank} / ${ranking.total_participants}</h2>`:answers[8]<2?`<p>${t('Under 18: personal results only.','لمن هم دون 18 سنة: نتيجة شخصية فقط.')}</p>`: ``}</section>`;
+    return `<section class="award-panel center"><div class="award-stars">✦ ✧ ✦ ✧ ✦</div><div class="award-trophy">🏆</div><h2>${award(v)}</h2><div class="number">${v}/100</div><p>${t('Motivational points, not a medical score.','نقاط تحفيزية وليست مقياساً طبياً.')}</p><div class="tiles">${badges().map(b=>tile(b,'✦')).join('')}</div>${ranking?`<h2>${t('Your rank at submission','مركزك وقت المشاركة')}: ${ranking.rank} / ${ranking.total_participants}</h2>`:answers[8]<2?`<p>${t('Under 18: personal results only.','لمن هم دون 18 سنة: نتيجة شخصية فقط.')}</p>`:`<p>${t('Optional: share answers without your name for exhibition statistics and ranking. Data is hosted in Singapore.','اختياري: شارك إجاباتك دون اسمك لإحصائيات المعرض والمراكز. تستضاف البيانات في سنغافورة.')}</p><button ${busy?'disabled':''} onclick="shareResponse()">${busy?t('Sending…','جارٍ الإرسال…'):t('I agree — join ranking','أوافق — شارك في المراكز')}</button>`}</section>`;
 }
 // تحميل الإحصائيات العامة والمراكز دون كشف الإجابات الفردية
 async function loadLive() {
@@ -210,10 +206,6 @@ async function loadLive() {
 }
 function finish(){go('thanks');}
 
-// -----------------------------------------------------------------------------
-// 26 | إنشاء وتحميل بطاقة التحدي / Download card
-// -----------------------------------------------------------------------------
-function downloadCard() { let c = document.createElement('canvas'); c.width = 900; c.height = 1100; let x = c.getContext('2d'); x.fillStyle = '#1d2038'; x.fillRect(0, 0, 900, 1100); x.fillStyle = '#e8d5a3'; x.beginPath(); x.arc(450, 200, 90, 0, Math.PI * 2); x.fill(); x.fillStyle = '#1d2038'; x.beginPath(); x.arc(490, 165, 82, 0, Math.PI * 2); x.fill(); x.textAlign = 'center'; x.fillStyle = '#f5f1e8'; x.font = 'bold 48px Arial'; x.fillText(t('Tonight’s challenge', 'تحدي الليلة'), 450, 390, 800); x.fillStyle = '#c8b6ed'; x.font = '42px Arial'; x.fillText(name, 450, 480, 800); x.fillStyle = '#f5f1e8'; x.font = '32px Arial'; x.fillText(t(...challenges[challenge]), 450, 620, 800); x.font = '28px Arial'; x.fillText(award(), 450, 720, 800); x.font='22px Arial'; x.fillText(badges().join(' · '),450,790,800); x.fillText('One More Scroll? • BIS 404', 450, 970); let a = document.createElement('a'); a.href = c.toDataURL(); a.download = 'tonight-challenge.png'; a.click(); }
 
 // -----------------------------------------------------------------------------
 // 27 | تصدير المشاركات / CSV export
@@ -277,7 +269,7 @@ function render() {
     switch (page) {
         // الصفحة الرئيسية وإدخال الاسم
         case 'home':
-            h = `<div class="center"><div class="moon">☾</div><small>INTERACTIVE RESEARCH PROTOTYPE</small><h1>${t('One More Scroll?', 'بس خمس دقايق؟')}</h1><p>${t('Your feed can wait. Your sleep can’t!', 'التصفح ينتظر، لكن نومك لا!')}</p></div><label for="name">${t('What should we call you?', 'وش نناديك؟')}</label><input id="name" type="text" maxlength="40" required value="${n}" placeholder="${t('First name or nickname', 'اسمك أو لقبك')}"><div class="choices"><button class="${lang === 'ar' ? 'selected' : ''}" onclick="setLang('ar')">العربية</button><button class="${lang === 'en' ? 'selected' : ''}" onclick="setLang('en')">English</button></div>${primary(t('Start your journey', 'ابدأ رحلتك'), 'start()')}<p class="center"><small>${t('9 questions · About 2 minutes', '٩ أسئلة · حوالي دقيقتين')}</small></p>`;
+            h = `<div class="center"><div class="moon">☾</div><small>INTERACTIVE RESEARCH PROTOTYPE</small><h1>${t('One More Scroll?', 'بس خمس دقايق؟')}</h1><p>${t('Your feed can wait. Your sleep can’t.', 'التصفح ينتظر، لكن نومك لا.')}</p></div><label for="name">${t('What should we call you?', 'وش نناديك؟')}</label><input id="name" type="text" maxlength="40" required value="${n}" placeholder="${t('First name or nickname', 'اسمك أو لقبك')}"><div class="choices"><button class="${lang === 'ar' ? 'selected' : ''}" onclick="setLang('ar')">العربية</button><button class="${lang === 'en' ? 'selected' : ''}" onclick="setLang('en')">English</button></div>${primary(t('Start your journey', 'ابدأ رحلتك'), 'start()')}<p class="center"><small>${t('9 questions · About 2 minutes', '٩ أسئلة · حوالي دقيقتين')}</small></p>`;
             break;
         // الترحيب والموافقة
         case 'intro':
@@ -302,13 +294,9 @@ function render() {
         // النتائج والنصائح والرؤية
         case 'results': {
             let a = answers, d = a[0], s = a[4];
-            h = `<small>${t('YOUR DIGITAL RECAP', 'ملخص عاداتك')}</small><h1>${n}، ${t('your habits in numbers', 'عاداتك بالأرقام')}</h1><div class="tiles">${tile(t('Social media / day', 'التصفح يوميًا'), d + ' h')}${tile(t('Sleep / night', 'النوم ليلًا'), s + ' h')}${tile(t('Weekly scrolling', 'التصفح أسبوعيًا'), d * 7 + ' h')}${tile(t('Monthly scrolling', 'التصفح شهريًا'), d * 30 + ' h')}</div><div class="center"><div class="number">${(d * 365 / 24).toFixed(1)}</div><h2>${t('Full days per year on social media', 'يومًا كاملًا من السنة على التواصل الاجتماعي')}</h2><small>${t('Estimate assuming consistent daily usage.', 'تقدير بافتراض ثبات الاستخدام اليومي.')}</small></div><p>${t('Daily social media', 'التصفح اليومي')}</p><div class="bar"><i style="width:${d / 24 * 100}%"></i></div><p>${t('Nightly sleep', 'النوم ليلًا')}</p><div class="bar"><i style="width:${s / 24 * 100}%"></i></div><div class="tiles">${[1, 2, 3, 5, 6, 7].map(i => tile(questions[i][lang === 'ar' ? 1 : 0], Array.isArray(a[i]) ? a[i].map(j => opts(questions[i])[j]).join(' · ') : opts(questions[i])[a[i]])).join('')}</div><div class="muted"><small>🔒 ${t('COMING IN PHASE 3', 'قريبًا في المرحلة الثالثة')}</small><h2>${t('Sleep quality prediction', 'التنبؤ بجودة النوم')}</h2><p>${t('Our machine learning model is under development. No prediction is available yet. Your answers above are self-reported.', 'نموذج تعلم الآلة قيد التطوير. لا يوجد تنبؤ حاليًا، والنتائج أعلاه مبنية على إجاباتك.')}</p></div>${awardPanel()}${insights(a)}${primary(t('Choose tonight’s challenge', 'اختر تحدي الليلة'), "go('challenge')")}`;
+            h = `<small>${t('YOUR DIGITAL RECAP', 'ملخص عاداتك')}</small><h1>${n}، ${t('your habits in numbers', 'عاداتك بالأرقام')}</h1><div class="tiles">${tile(t('Social media / day', 'التصفح يوميًا'), d + ' h')}${tile(t('Sleep / night', 'النوم ليلًا'), s + ' h')}${tile(t('Weekly scrolling', 'التصفح أسبوعيًا'), d * 7 + ' h')}${tile(t('Monthly scrolling', 'التصفح شهريًا'), d * 30 + ' h')}</div><div class="center"><div class="number">${(d * 365 / 24).toFixed(1)}</div><h2>${t('Full days per year on social media', 'يومًا كاملًا من السنة على التواصل الاجتماعي')}</h2><small>${t('Estimate assuming consistent daily usage.', 'تقدير بافتراض ثبات الاستخدام اليومي.')}</small></div><p>${t('Daily social media', 'التصفح اليومي')}</p><div class="bar"><i style="width:${d / 24 * 100}%"></i></div><p>${t('Nightly sleep', 'النوم ليلًا')}</p><div class="bar"><i style="width:${s / 24 * 100}%"></i></div><div class="tiles">${[1, 2, 3, 5, 6, 7].map(i => tile(questions[i][lang === 'ar' ? 1 : 0], Array.isArray(a[i]) ? a[i].map(j => opts(questions[i])[j]).join(' · ') : opts(questions[i])[a[i]])).join('')}</div><div class="muted"><small>🔒 ${t('COMING IN PHASE 3', 'قريبًا في المرحلة الثالثة')}</small><h2>${t('Sleep quality prediction', 'التنبؤ بجودة النوم')}</h2><p>${t('Our machine learning model is under development. No prediction is available yet. Your answers above are self-reported.', 'نموذج تعلم الآلة قيد التطوير. لا يوجد تنبؤ حاليًا، والنتائج أعلاه مبنية على إجاباتك.')}</p></div>${awardPanel()}${insights(a)}${primary(t('Finish experience', 'إنهاء التجربة'), 'finish()')}`;
             break;
         }
-        // اختيار تحدي الليلة
-        case 'challenge':
-            h = `<h1>${t('One small change tonight', 'تغيير بسيط الليلة')}</h1><div class="choices">${challenges.map((c, i) => `<button class="${challenge === i ? 'selected' : ''}" onclick="challenge=${i};render()">${t(...c)}</button>`).join('')}</div>${challenge >= 0 ? `<div class="muted center"><div class="moon">☾</div><h2>${n}</h2><p>${t(...challenges[challenge])}</p><small>${t('I choose better rest over one more scroll.', 'أختار راحتي بدل خمس دقايق إضافية.')}</small></div><button onclick="downloadCard()">${t('Download my card ↓', 'احفظ بطاقتي ↓')}</button>${primary(t('Finish experience', 'إنهاء التجربة'), 'finish()')}` : ''}`;
-            break;
         // صفحة الشكر
         case 'thanks':
             h = `<div class="center"><div class="moon">☾</div><h1>${t('Thank you', 'شكرًا')} ${n}!</h1><p>${t('Your habits tell a story. Make it a good one.', 'عاداتك تكتب قصتك، خلّها قصة تستحق.')}</p></div>${primary(t('Next visitor', 'الزائر التالي'), 'reset()')}`;
