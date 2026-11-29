@@ -314,3 +314,55 @@ img { max-width: 100%; height: auto; }
   footer { padding: 16px 12px; font-size: 11px; }
 }
 @media (hover: none) { button:hover, .team-star:hover { transform: none; } }
+
+/* =====================================
+   توسيط عنوان الموقع وأزرار التنقل بالجوال
+   Mobile Header Alignment
+===================================== */
+
+@media (max-width: 600px) {
+
+    header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 12px;
+    }
+
+    header > b {
+        width: 100%;
+        text-align: center;
+        font-size: 22px;
+    }
+
+    header > div {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        width: 100%;
+    }
+}
+
+/* =====================================
+   تثبيت القمر على يسار عنوان الموقع
+   Fixed Moon Position - Arabic & English
+===================================== */
+
+header > b {
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+
+    header > b {
+        width: 100%;
+        text-align: center;
+        font-size: 22px;
+    }
+}
