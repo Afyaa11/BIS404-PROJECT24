@@ -228,7 +228,7 @@ function researchTeam() {
     ];
     return `
         <section class="team-universe center">
-            <h2>${t('Meet Our Team', 'تعـرّف على فريقنـا')}</h2>
+            <h2>${t('Meet Our Team', 'تعــرّف على فريقنـا')}</h2>
             <div class="team-grid">
                 ${members.map((member, i) => `
                     <div class="team-star" style="--delay:${i * 90}ms">
