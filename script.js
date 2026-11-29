@@ -228,19 +228,16 @@ function researchTeam() {
     ];
     return `
         <section class="team-universe center">
-            <div class="team-eyebrow">✦ ${t('SIX MINDS · ONE VISION', 'ست عقول · رؤية واحدة')} ✦</div>
-            <h2>${t('Meet the minds behind the research', 'العقول خلف البحث')}</h2>
-            <p>${t('Tap a star to meet a researcher', 'اضغطي على نجمة للتعرف على إحدى الباحثات')}</p>
+            <div class="team-eyebrow">✦ ${t('SIX RESEARCHERS · ONE AMBITION', 'ست باحثات وطموح واحد')} ✦</div>
+            <h2>${t('Meet Our Team', 'تعرّف على فريقنا')}</h2>
             <div class="team-grid">
                 ${members.map((member, i) => `
-                    <button type="button" class="team-star" style="--delay:${i * 90}ms" onclick="selectResearcher(this)" aria-pressed="false">
+                    <div class="team-star" style="--delay:${i * 90}ms">
                         <span class="team-orbit" aria-hidden="true">✦</span>
                         <span class="team-name">${t(...member)}</span>
-                        <span class="team-role">${t('Research team member', 'عضوة فريق البحث')}</span>
-                    </button>
+                    </div>
                 `).join('')}
             </div>
-            <p class="team-selected" aria-live="polite"></p>
             <section class="supervisor-card">
                 <div class="supervisor-moon" aria-hidden="true">☾</div>
                 <div class="team-eyebrow">${t('Academic supervision', 'الإشراف الأكاديمي')}</div>
@@ -252,12 +249,6 @@ function researchTeam() {
         </section>`;
 }
 
-// اختيار نجمة وإظهار اسم الباحثة المختارة
-function selectResearcher(button) {
-    const team = button.closest('.team-universe');
-    team.querySelectorAll('.team-star').forEach(star => star.setAttribute('aria-pressed', String(star === button)));
-    team.querySelector('.team-selected').textContent = '✦ ' + button.querySelector('.team-name').textContent.trim() + ' ✦';
-}
 
 function render() {
     document.documentElement.lang = lang;
