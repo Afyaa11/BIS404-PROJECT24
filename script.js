@@ -228,8 +228,7 @@ function researchTeam() {
     ];
     return `
         <section class="team-universe center">
-            <div class="team-eyebrow">✦ ${t('SIX RESEARCHERS · ONE AMBITION', 'ست باحثات وطموح واحد')} ✦</div>
-            <h2>${t('Meet Our Team', 'تعرّف على فريقنا')}</h2>
+            <h2>${t('Meet Our Team', 'تعـرّف على فريقنـا')}</h2>
             <div class="team-grid">
                 ${members.map((member, i) => `
                     <div class="team-star" style="--delay:${i * 90}ms">
