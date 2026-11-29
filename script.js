@@ -240,7 +240,7 @@ function researchTeam() {
             <section class="supervisor-card">
                 <div class="supervisor-moon" aria-hidden="true">☾</div>
                 <div class="team-eyebrow">${t('Academic supervision', 'الإشراف الأكاديمي')}</div>
-                <h3>${t('Dr. Jumana Al-Shahri', 'د. جمانة الشهري')}</h3>
+                <h3>${t('Dr. Jumanah S. Alshehri', 'د. جمانة الشهري')}</h3>
                 <p>${t('Predictive Analytics — BIS 404', 'تحليل التنبؤ — BIS 404')}</p>
                 <p>${t('Information Systems & Business Analytics', 'نظم المعلومات وتحليل الأعمال')}</p>
                 <p>${t('Imam Abdulrahman Bin Faisal University', 'جامعة الإمام عبدالرحمن بن فيصل')}</p>
