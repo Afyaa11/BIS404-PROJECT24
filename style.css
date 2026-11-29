@@ -256,3 +256,29 @@ button:focus-visible,input:focus-visible {
 .vision h2 { color: #e8d5a3; }
 .vision { animation: vision-in .7s ease-out; }
 @keyframes vision-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+/* فريق البحث — مجرة تفاعلية */
+.team-universe { margin: 28px 0; padding: clamp(16px,4vw,30px); border: 1px solid #8174aa; border-radius: 28px; background: radial-gradient(ellipse at top,#51416f 0%,#24263e 55%,#1c2037 100%); overflow: hidden; }
+.team-eyebrow { color:#e8d5a3; font-size:.75rem; letter-spacing:.12em; font-weight:700; }
+.team-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:24px 0; }
+.team-star { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; min-height:155px; padding:12px 8px; background:linear-gradient(145deg,#3d365c,#252943); border:1px solid #8174aa; border-radius:22px; animation:teamReveal .55s both; animation-delay:var(--delay); transition:transform .25s,box-shadow .25s,border-color .25s; }
+.team-star:hover,.team-star:focus-visible,.team-star[aria-pressed="true"] { transform:translateY(-5px) scale(1.035); border-color:#f4d99a; box-shadow:0 0 24px #c6a8ff55; background:linear-gradient(145deg,#594674,#30334e); }
+.team-orbit { display:grid; place-items:center; width:46px; height:46px; border:1px solid #b7a2df; border-radius:50%; color:#f4d99a; font-size:26px; text-shadow:0 0 14px #f4d99a; animation:teamGlow 2.8s infinite alternate; animation-delay:var(--delay); }
+.team-name { font-weight:650; overflow-wrap:anywhere; }
+.team-role { color:#d4c6ed; font-size:.7rem; }
+.team-selected { min-height:1.7em; color:#f4d99a; font-weight:700; }
+.supervisor-card { padding:24px 14px; border:1px solid #c4a96e; border-radius:24px; background:radial-gradient(ellipse at top,#66503c66,transparent 65%),#292b45; }
+.supervisor-card h3 { color:#f4d99a; font-size:1.4rem; }
+.supervisor-card p { margin:8px 0; }
+.supervisor-moon { color:#f4d99a; font-size:48px; text-shadow:0 0 24px #f4d99a88; }
+@keyframes teamReveal { from { opacity:0; translate:0 16px; } to { opacity:1; translate:0 0; } }
+@keyframes teamGlow { from { box-shadow:0 0 5px #c6a8ff33; } to { box-shadow:0 0 20px #c6a8ff88; } }
+@media(max-width:520px) { .team-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(prefers-reduced-motion:reduce) { .team-star,.team-orbit { animation:none; transition:none; } }
+
+/* الأوسمة والاحتفال */
+.award-panel{margin:24px 0;padding:24px;border:1px solid #e8d5a3;border-radius:24px;background:radial-gradient(ellipse at top,#51415f,#282b43 70%);}
+.award-trophy{font-size:64px;animation:award-pop .7s ease-out;}
+.award-stars{color:#e8d5a3;letter-spacing:10px;animation:award-pop 1s ease-out;}
+@keyframes award-pop{from{opacity:0;transform:scale(.65)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.award-trophy,.award-stars{animation:none}}
