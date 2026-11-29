@@ -314,55 +314,47 @@ img { max-width: 100%; height: auto; }
   footer { padding: 16px 12px; font-size: 11px; }
 }
 @media (hover: none) { button:hover, .team-star:hover { transform: none; } }
-
 /* =====================================
-   توسيط عنوان الموقع وأزرار التنقل بالجوال
-   Mobile Header Alignment
+   توسيط الهيدر وتثبيت اتجاه القمر
+   Mobile Header
 ===================================== */
 
-@media (max-width: 600px) {
+@media screen and (max-width: 768px) {
 
     header {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-        gap: 12px;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 100% !important;
+        padding: 15px 10px !important;
+        text-align: center !important;
+        gap: 12px !important;
+        box-sizing: border-box !important;
     }
 
+    /* توسيط اسم الموقع */
+
     header > b {
-        width: 100%;
-        text-align: center;
-        font-size: 22px;
+        display: block !important;
+        width: 100% !important;
+        margin: 0 auto !important;
+        padding: 0 !important;
+        text-align: center !important;
+        font-size: 22px !important;
+        direction: ltr !important;
+        unicode-bidi: isolate !important;
     }
+
+    /* توسيط أزرار التنقل */
 
     header > div {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 8px;
-        width: 100%;
-    }
-}
-
-/* =====================================
-   تثبيت القمر على يسار عنوان الموقع
-   Fixed Moon Position - Arabic & English
-===================================== */
-
-header > b {
-    direction: ltr;
-    unicode-bidi: isolate;
-    text-align: center;
-}
-
-@media (max-width: 600px) {
-
-    header > b {
-        width: 100%;
-        text-align: center;
-        font-size: 22px;
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        width: 100% !important;
+        margin: 0 auto !important;
+        gap: 8px !important;
+        flex-wrap: wrap !important;
     }
 }
