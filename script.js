@@ -197,7 +197,7 @@ async function shareResponse() {
 }
 function awardPanel() {
     const v=ranking?.score??score();
-    return `<section class="award-panel center"><div class="award-stars">✦ ✧ ✦ ✧ ✦</div><div class="award-trophy">🏆</div><h2>${award(v)}</h2><div class="number">${v}/100</div><p>${t('Motivational points, not a medical score.','نقاط تحفيزية وليست مقياساً طبياً.')}</p><div class="tiles">${badges().map(b=>tile(b,'✦')).join('')}</div>${ranking?`<h2>${t('Your rank at submission','مركزك وقت المشاركة')}: ${ranking.rank} / ${ranking.total_participants}</h2>`:answers[8]<2?`<p>${t('Under 18: personal results only.','لمن هم دون 18 سنة: نتيجة شخصية فقط.')}</p>`:`<p>${t('Optional: share answers without your name for exhibition statistics and ranking. Data is hosted in Singapore.','اختياري: شارك إجاباتك دون اسمك لإحصائيات المعرض والمراكز. تستضاف البيانات في سنغافورة.')}</p><button ${busy?'disabled':''} onclick="shareResponse()">${busy?t('Sending…','جارٍ الإرسال…'):t('I agree — join ranking','أوافق — شارك في المراكز')}</button>`}</section>`;
+    return `<section class="award-panel center"><div class="award-stars">✦ ✧ ✦ ✧ ✦</div><div class="award-trophy">🏆</div><h2>${award(v)}</h2><div class="number">${v}/100</div><p>${t('Motivational points, not a medical score.','نقاط تحفيزية وليست مقياساً طبياً.')}</p><div class="tiles">${badges().map(b=>tile(b,'✦')).join('')}</div>${ranking?`<h2>${t('Your rank at submission','مركزك وقت المشاركة')}: ${ranking.rank} / ${ranking.total_participants}</h2>`:answers[8]<2?`<p>${t('Under 18: personal results only.','لمن هم دون 18 سنة: نتيجة شخصية فقط.')}</p>`: ``}</section>`;
 }
 // تحميل الإحصائيات العامة والمراكز دون كشف الإجابات الفردية
 async function loadLive() {
